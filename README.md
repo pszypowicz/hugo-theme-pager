@@ -2,19 +2,20 @@
 
 A Hugo theme built around one performance rule. **The critical path of every page fits in the first TCP flight after the handshake (~14 KB Brotli-q11)**.
 
-Pager is terminal-styled, opinionated, and purpose-built for technical writing. Chrome, headings, and code use the platform's monospace (`ui-monospace` / SF Mono / Cascadia Mono / Consolas). Body paragraphs stay in the system humanist sans for comfortable long-form reading. It ships:
+Pager is terminal-flavored, opinionated, and purpose-built for technical writing. The site title renders as a shell prompt, and the rest of the page stays quiet. Headings and body text use the system sans. Dates, metadata, tags, and code use the platform's monospace (`ui-monospace` / SF Mono / Cascadia Mono / Consolas). It ships:
 
 - **No JavaScript on the production critical path.** On `main`, the only client-side JS is a one-line inline `onload` handler. It promotes the deferred stylesheet `<link>` from `preload` to `stylesheet`. A small debug overlay ships only on `hugo server` and on Cloudflare Pages preview branches other than `main` (see `layouts/_partials/debug.html`). Production builds emit zero overlay bytes.
 - **Zero web fonts.** No `@font-face`, no `<link rel="preload" as="font">`, no `.woff2` shipped. The system stack renders immediately and stays. Nothing swaps in later, so there is no CLS race and no per-OS layout divergence.
 - **Inlined critical CSS**, external deferred stylesheet with immutable cache.
 - **Single left sidebar** carrying header, menu, and contextual widgets (categories / tags / TOC). Main column caps at 80ch.
 - **ASCII-tree table of contents** instead of nested bullet lists.
-- **Modeline footer** rendered like vim's status bar.
+- **Quiet footer** with a single line (`rss · source · top`) and an optional theme credit.
+- **WCAG AA contrast.** Every text color meets 4.5:1 on the page and code backgrounds, and CI checks it.
 - **Print stylesheet** that turns posts into readable technical papers.
 
 ## Aesthetic
 
-The accent is ember (terracotta), on warm off-white paper in light mode and on deep ink in dark mode. `prefers-color-scheme` picks the mode. The theme uses no purple, no shadows, and no rounded cards. Borders appear where the structure needs them, and negative space separates everything else. Monospace drives the chrome and the headings. Body copy flows in a humanist sans against the same grid.
+The page is neutral paper with one green accent (`#147844` on `#FBFBFA` in light mode, `#5FD08E` on `#0F1112` in dark mode), and `prefers-color-scheme` picks the mode. Green marks links, the current position (the active menu entry, the prompt `$`, and the cursor), and strings in code. The site title renders as a prompt: a green `$`, the title, and a static block cursor. Headings and post titles use the system sans, while dates, metadata, tags, and code use monospace. The theme adds no decorative glyphs, no shadows, and no rounded cards. Borders appear where the structure needs them, and negative space separates everything else.
 
 | Light                           | Dark                                |
 | ------------------------------- | ----------------------------------- |
@@ -106,7 +107,7 @@ Two optional params change the post header and the footer:
 
   [params.footer]
     # Set to false to remove the "built with Hugo · theme pager" credit
-    # from the modeline. The default is true.
+    # from the footer. The default is true.
     credit = false
 ```
 

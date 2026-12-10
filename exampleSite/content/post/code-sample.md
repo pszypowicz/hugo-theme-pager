@@ -44,6 +44,6 @@ func main() {
 
 ## Inline
 
-A `monospace` run inside prose uses the same ember border-left as a
+A `monospace` run inside prose uses the same monospace font as a
 full block, but without the gutter. Keyboard hints render as
 <kbd>Ctrl</kbd>+<kbd>C</kbd>.
