@@ -1,11 +1,11 @@
 # Pager
 
-A Hugo theme built around a single performance rule: **the critical path of every page fits in the first TCP flight after the handshake (~14 KB Brotli-q11).**
+A Hugo theme built around one performance rule. **The critical path of every page fits in the first TCP flight after the handshake (~14 KB Brotli-q11)**.
 
-Pager is terminal-styled, opinionated, and purpose-built for technical writing. Chrome, headings, and code are set in the platform's monospace (`ui-monospace` / SF Mono / Cascadia Mono / Consolas); body paragraphs stay in the system humanist sans for comfortable long-form reading. It ships:
+Pager is terminal-styled, opinionated, and purpose-built for technical writing. Chrome, headings, and code use the platform's monospace (`ui-monospace` / SF Mono / Cascadia Mono / Consolas). Body paragraphs stay in the system humanist sans for comfortable long-form reading. It ships:
 
-- **No JavaScript on the production critical path.** The only client-side JS on `main` is a one-line inline `onload` handler that promotes the deferred stylesheet `<link>` from `preload` to `stylesheet`. A small debug overlay ships on `hugo server` and non-`main` Cloudflare Pages preview branches only (see `layouts/_partials/debug.html`); production builds emit zero overlay bytes.
-- **Zero web fonts.** No `@font-face`, no `<link rel="preload" as="font">`, no `.woff2` shipped. The system stack renders immediately and stays; nothing swaps in later, so there is no CLS race and no per-OS layout divergence.
+- **No JavaScript on the production critical path.** On `main`, the only client-side JS is a one-line inline `onload` handler. It promotes the deferred stylesheet `<link>` from `preload` to `stylesheet`. A small debug overlay ships only on `hugo server` and on Cloudflare Pages preview branches other than `main` (see `layouts/_partials/debug.html`). Production builds emit zero overlay bytes.
+- **Zero web fonts.** No `@font-face`, no `<link rel="preload" as="font">`, no `.woff2` shipped. The system stack renders immediately and stays. Nothing swaps in later, so there is no CLS race and no per-OS layout divergence.
 - **Inlined critical CSS**, external deferred stylesheet with immutable cache.
 - **Single left sidebar** carrying header, menu, and contextual widgets (categories / tags / TOC). Main column caps at 80ch.
 - **ASCII-tree table of contents** instead of nested bullet lists.
@@ -14,7 +14,7 @@ Pager is terminal-styled, opinionated, and purpose-built for technical writing. 
 
 ## Aesthetic
 
-Ember/terracotta accent on warm off-white paper (light) or deep ink (dark). `prefers-color-scheme` selects. No purple, no shadows, no rounded cards. Borders where structure demands, negative space elsewhere. Monospace drives the chrome and the headings; body copy flows in a humanist sans against the same grid.
+The accent is ember (terracotta), on warm off-white paper in light mode and on deep ink in dark mode. `prefers-color-scheme` picks the mode. The theme uses no purple, no shadows, and no rounded cards. Borders appear where the structure needs them, and negative space separates everything else. Monospace drives the chrome and the headings. Body copy flows in a humanist sans against the same grid.
 
 | Light                           | Dark                                |
 | ------------------------------- | ----------------------------------- |
@@ -67,7 +67,7 @@ cp -R themes/pager/exampleSite/content/* content/
 hugo server
 ```
 
-`exampleSite/hugo.toml` is a full working config (widgets, menus, markup, permalinks); `exampleSite/content/` has three posts and an about page.
+`exampleSite/hugo.toml` is a full working config (widgets, menus, markup, permalinks). `exampleSite/content/` has three posts and an about page.
 
 ## Parameters
 
@@ -112,7 +112,7 @@ Two optional params change the post header and the footer:
 
 ## Non-goals
 
-Search, comments, galleries, analytics, theme switcher UI, multilingual switcher UI, mermaid diagrams, and smooth-scroll. All deliberately absent. Add them yourself if you need them.
+Pager has no search, comments, galleries, analytics, theme switcher UI, multilingual switcher UI, mermaid diagrams, or smooth scrolling. The theme leaves these out on purpose. If you need them, add them yourself.
 
 ## Maintainer notes
 
@@ -124,11 +124,11 @@ npx playwright install chromium  # one-time, per machine
 npm run screenshots
 ```
 
-The script (`scripts/capture-screenshots.mjs`) builds `exampleSite/`,
-serves it on a local ephemeral port, drives headless chromium through
-three viewport / colour-scheme combinations, and writes
+The script (`scripts/capture-screenshots.mjs`) builds `exampleSite/`
+and serves it on a local ephemeral port. It drives headless Chromium
+through three viewport and color-scheme combinations. It writes
 `images/screenshot.png`, `images/screenshot-dark.png`, and
-`images/tn.png`. Run with `--help` for options.
+`images/tn.png`. Run it with `--help` for options.
 
 ## Credits
 
