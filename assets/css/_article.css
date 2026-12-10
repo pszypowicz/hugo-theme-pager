@@ -193,5 +193,10 @@
 .pagination__status { color: var(--ink-3); }
 
 /* ── not-found ────────────────────────────────────────────────── */
-.not-found { text-align: center; padding: var(--space-6) 0; }
-.not-found__code { color: var(--accent); margin-bottom: var(--space-3); }
+.not-found { padding: var(--space-6) 0; }
+.not-found__code {
+  font-family: var(--mono-stack);
+  color: var(--ink-2);
+  margin-bottom: var(--space-3);
+}
+.not-found a { color: var(--accent); }
