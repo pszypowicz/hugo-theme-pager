@@ -5,6 +5,42 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `.github/scripts/check-contrast.py` runs in CI and fails the build if
+  any text color token in `assets/css/_tokens.css` drops below WCAG AA
+  (4.5:1) on the page or code background.
+
+### Changed
+
+- The palette is neutral paper with one green accent. Green marks
+  links, the current position (the active menu entry, the prompt `$`,
+  and the cursor), and strings in code. Every text color now meets
+  WCAG AA. Previously the gray metadata text was 4.3:1.
+- The site title renders as a shell prompt: a green `$`, the title,
+  and a static green block cursor. It stays on one line and gets an
+  ellipsis if it is too long.
+- Headings and post titles use the system sans. Dates, metadata, tags,
+  and code stay monospace.
+- The menu, widget titles, headings, tags, inline code, list bullets,
+  and related-post links lose their decorative glyphs (`./`, `❯`, `#`,
+  `§`, brackets, backticks, dashes, and arrows).
+- Post cards and the post page drop the uppercase category label above
+  the title. The category now appears in the metadata line.
+- Code blocks have no colored left bar. Syntax colors are mostly
+  monochrome, with green strings and gray italic comments.
+- The 404 page shows `cd: no such file or directory` and a link home.
+  The favicon is the green block cursor.
+- Sites that want the previous look can pin v0.3.x.
+
+### Removed
+
+- The vim modeline footer is replaced by one quiet line,
+  `rss · source · top`. `params.footer.credit` still controls the
+  optional theme credit.
+
 ## [0.3.0]
 
 ### Added

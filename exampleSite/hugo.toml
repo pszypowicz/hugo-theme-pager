@@ -52,7 +52,7 @@ enableEmoji     = false
         ]
 
         [params.widgets.about]
-            title       = "about"
+            title       = "About"
             description = "Short author bio, rendered on every page."
 
 [[menu.social]]
