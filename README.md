@@ -22,7 +22,7 @@ The accent is ember (terracotta), on warm off-white paper in light mode and on d
 
 ## Requirements
 
-- Hugo extended >= 0.160.0 (uses `.Fragments.Headings` and `resources.Fingerprint`).
+- Hugo >= 0.172.0. The standard edition is enough, and no Sass is needed.
 
 ## Install
 

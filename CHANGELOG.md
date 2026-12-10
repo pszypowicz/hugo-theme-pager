@@ -28,6 +28,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   set. Previously every site showed the same hardcoded first-person
   note, "Drafted with AI from my notes, edited before publishing". Set
   `aiAssistedNote` to keep that text.
+- The stylesheets are plain CSS under `assets/css/`, bundled by Hugo's
+  `css.Build`. The theme no longer needs Sass, so it builds on current
+  Hugo releases, which no longer include LibSass. The output is pure
+  ASCII, so `head/style.html` no longer strips a BOM. The deferred
+  stylesheet moves from `/scss/rest.min.<hash>.css` to
+  `/css/rest.<hash>.css`. (#19)
+- The minimum Hugo version is 0.172.0, and the standard edition is
+  enough. CI builds `exampleSite/` with that version.
+
+### Fixed
+
+- TOC link tooltips show typographic quotes as characters. On Hugo
+  0.172, `plainify` output was escaped twice, so the heading
+  `Don't panic` showed `Don&rsquo;t panic` in its tooltip.
 
 ## [0.2.5]
 
