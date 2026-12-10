@@ -81,6 +81,7 @@
 /* site header block inside sidebar */
 .site-header {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: var(--space-1);
 }
@@ -97,12 +98,14 @@
 }
 .site-name:hover { color: var(--accent); }
 .site-name::before {
+  content: "$ ";
   content: "$ " / "";
   color: var(--accent);
   white-space: pre;
   flex: none;
 }
 .site-name::after {
+  content: "";
   content: "" / "";
   display: inline-block;
   align-self: center;
@@ -124,6 +127,10 @@
   font-weight: 400;
 }
 
+/* Keep the full focus ring inside the scrolling sidebar column. */
+.sidebar-col a:focus-visible,
+.sidebar-col summary:focus-visible { outline-offset: -2px; }
+
 /* menu */
 .menu ul {
   display: flex;
@@ -136,7 +143,7 @@
   font-size: 0.95rem;
   color: var(--accent);
   border-bottom: none;
-  padding-left: var(--space-2);
+  padding-left: var(--space-1);
 }
 .menu a:hover { color: var(--accent-2); }
 .menu li.current a {
