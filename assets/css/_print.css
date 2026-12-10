@@ -1,6 +1,6 @@
 /*
  * Print stylesheet. Turn posts into real technical papers.
- * Serif body, hide sidebar + modeline, expand URLs inline.
+ * Serif body, hide sidebar + footer, expand URLs inline.
  */
 
 @media print {
@@ -15,7 +15,7 @@
 
   body { font-family: var(--serif-stack); font-size: 11pt; line-height: 1.5; }
 
-  .sidebar, .modeline, .related, .pagination, .menu, .menu-social { display: none !important; }
+  .sidebar, .site-footer, .related, .pagination, .menu, .menu-social { display: none !important; }
 
   .page {
     display: block;
