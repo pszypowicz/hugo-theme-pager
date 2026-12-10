@@ -38,7 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - The vim modeline footer is replaced by one quiet line,
-  `rss · source · top`. `params.footer.credit` still controls the
+  `rss · source · top`, where `source` appears only when
+  `params.repoURL` and a build commit SHA are set.
+  `params.footer.credit` still controls the
   optional theme credit.
 
 ## [0.3.0]

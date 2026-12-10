@@ -9,13 +9,13 @@ Pager is terminal-flavored, opinionated, and purpose-built for technical writing
 - **Inlined critical CSS**, external deferred stylesheet with immutable cache.
 - **Single left sidebar** carrying header, menu, and contextual widgets (categories / tags / TOC). Main column caps at 80ch.
 - **ASCII-tree table of contents** instead of nested bullet lists.
-- **Quiet footer** with a single line (`rss · source · top`) and an optional theme credit.
+- **Quiet footer** with a single line (`rss · source · top`, where `source` appears only when `params.repoURL` and a build commit SHA are set) and an optional theme credit.
 - **WCAG AA contrast.** Every text color meets 4.5:1 on the page and code backgrounds, and CI checks it.
 - **Print stylesheet** that turns posts into readable technical papers.
 
 ## Aesthetic
 
-The page is neutral paper with one green accent (`#147844` on `#FBFBFA` in light mode, `#5FD08E` on `#0F1112` in dark mode), and `prefers-color-scheme` picks the mode. Green marks links, the current position (the active menu entry, the prompt `$`, and the cursor), and strings in code. The site title renders as a prompt: a green `$`, the title, and a static block cursor. Headings and post titles use the system sans, while dates, metadata, tags, and code use monospace. The theme adds no decorative glyphs, no shadows, and no rounded cards. Borders appear where the structure needs them, and negative space separates everything else.
+The page is neutral paper with one green accent (`#147844` on `#FBFBFA` in light mode, `#5FD08E` on `#0F1112` in dark mode), and `prefers-color-scheme` picks the mode. Green marks links, the current position (the active menu entry, the prompt `$`, and the cursor), and strings in code. The site title renders as a prompt, with a green `$` before the title and a static block cursor after it. Headings and post titles use the system sans, while dates, metadata, tags, and code use monospace. The theme adds no decorative glyphs, no shadows, and no rounded cards. Borders appear where the structure needs them, and negative space separates everything else.
 
 | Light                           | Dark                                |
 | ------------------------------- | ----------------------------------- |
