@@ -105,8 +105,9 @@
 .site-name::after {
   content: "" / "";
   display: inline-block;
+  align-self: center;
   width: 0.55em;
-  height: 1.05em;
+  height: 1em;
   background: var(--accent);
   margin-left: 0.1em;
   flex: none;
