@@ -29,11 +29,11 @@
 .chroma .ln, .chroma .lnt { color: var(--ink-3); margin-right: var(--space-2); }
 
 /* line highlight: a faint accent tint, a background only */
-.chroma .hl { background: rgba(20, 120, 68, 0.08); }
+.chroma .hl { background: rgba(20, 120, 68, 0.05); }
 
 @media (prefers-color-scheme: dark) {
   .chroma .err { color: #F08080; }
   .chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sc,
   .chroma .dl, .chroma .sx, .chroma .se, .chroma .sr, .chroma .ss { color: #8FD6A8; }
-  .chroma .hl { background: rgba(95, 208, 142, 0.10); }
+  .chroma .hl { background: rgba(95, 208, 142, 0.05); }
 }
