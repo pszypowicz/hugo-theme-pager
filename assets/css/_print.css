@@ -37,7 +37,6 @@
 
   pre, .highlight {
     background: none;
-    border-left-color: var(--ink);
     page-break-inside: avoid;
     font-size: 9pt;
   }
