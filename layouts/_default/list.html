@@ -23,9 +23,9 @@
       {{- end }}
       <p class="post-card__meta">
         <time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006-01-02" }}</time>
-        <span class="post-card__sep">·</span>
+        <span class="post-card__sep" aria-hidden="true">·</span>
         <span>{{ .ReadingTime }} min read</span>
-        {{- with .Params.categories }}<span class="post-card__sep">·</span><a class="post-card__cat" href="{{ printf "/categories/%s/" (index . 0 | urlize) | relURL }}">{{ index . 0 }}</a>{{ end }}
+        {{- partial "helper/category.html" (dict "page" . "block" "post-card") }}
       </p>
     </article>
   </li>
