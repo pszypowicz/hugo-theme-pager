@@ -7,7 +7,7 @@ tags        = ["code", "pager", "syntax"]
 +++
 
 Code blocks are rendered by chroma at build time. The syntax palette
-is part of the deferred stylesheet (`rest.scss`), so the first paint
+is part of the deferred stylesheet (`rest.css`), so the first paint
 never waits on it.
 
 ## Shell
