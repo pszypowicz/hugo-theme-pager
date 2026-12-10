@@ -39,6 +39,9 @@ jobs:
         working-directory: pager/exampleSite
         run: hugo --minify --gc --themesDir ../.. --destination public
 
+      - name: Check token contrast
+        run: python3 pager/.github/scripts/check-contrast.py --tokens pager/assets/css/_tokens.css
+
       # A UTF-8 BOM inside inline <style> kills the first CSS rule (the
       # :root token block). This guards against any path that lets a BOM
       # into rendered HTML.
