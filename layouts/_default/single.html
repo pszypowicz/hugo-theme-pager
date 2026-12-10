@@ -7,14 +7,11 @@
     {{- end }}
     <p class="post__meta">
       <time datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2006-01-02" }}</time>
-      <span class="post__sep">·</span>
+      <span class="post__sep" aria-hidden="true">·</span>
       <span>{{ .ReadingTime }} min read</span>
-      {{- with .Params.categories }}
-      <span class="post__sep">·</span>
-      <a class="post__cat" href="{{ printf "/categories/%s/" (index . 0 | urlize) | relURL }}">{{ index . 0 }}</a>
-      {{- end }}
+      {{- partial "helper/category.html" (dict "page" . "block" "post") }}
       {{- if .Params.ai_assisted }}
-      <span class="post__sep">·</span>
+      <span class="post__sep" aria-hidden="true">·</span>
       <span class="post__ai"{{ with .Site.Params.aiAssistedNote }} title="{{ . }}"{{ end }}>ai-assisted</span>
       {{- end }}
     </p>

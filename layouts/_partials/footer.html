@@ -17,7 +17,7 @@
 {{- with and $sha $.Site.Params.repoURL -}}
   {{- $items = $items | append (printf `<a href="%s/tree/%s" title="browse files at %s">source</a>` . $sha $short | safeHTML) -}}
 {{- end -}}
-{{- $items = $items | append (`<a href="#top">top</a>` | safeHTML) -}}
+{{- $items = $items | append (`<a href="#">top</a>` | safeHTML) -}}
 {{- if $credit -}}
   {{- $items = $items | append (`<span>built with Hugo · theme <a href="https://github.com/pszypowicz/hugo-theme-pager">pager</a></span>` | safeHTML) -}}
 {{- end -}}
