@@ -30,6 +30,13 @@ enableEmoji     = false
     mainSections = ["post"]
     description  = "Example site for the Pager Hugo theme."
 
+    # Tooltip on the "ai-assisted" marker of posts that set ai_assisted = true.
+    aiAssistedNote = "Drafted with AI, edited by the author before publishing"
+
+    # Set credit = false to remove "built with Hugo · theme pager" from the modeline.
+    [params.footer]
+        credit = true
+
     [params.sidebar]
         subtitle = "a monospace blog"
 
