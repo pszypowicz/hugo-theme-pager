@@ -17,8 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The palette is neutral paper with one green accent. Green marks
   links, the current position (the active menu entry, the prompt `$`,
-  and the cursor), and strings in code. Every text color now meets
-  WCAG AA. Previously the gray metadata text was 4.3:1.
+  and the cursor), and strings in code. The text color tokens now meet
+  WCAG AA. Previously the gray metadata text was 4.3:1 in light mode
+  and 4.2:1 in dark mode.
 - The site title renders as a shell prompt: a green `$`, the title,
   and a static green block cursor. It stays on one line and gets an
   ellipsis if it is too long.
@@ -33,10 +34,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   monochrome, with green strings and gray italic comments.
 - The 404 page shows `cd: no such file or directory` and a link home.
   The favicon is the green block cursor.
+- Menu entries and widget titles are no longer forced to lowercase.
+  Configured names render as written.
+- The category link in the post metadata points at the category's term
+  page, so it follows multilingual and custom taxonomy URLs. It is
+  omitted when the categories taxonomy is disabled.
 - Sites that want the previous look can pin v0.3.x.
 
 ### Removed
 
+- `assets/css/_modeline.css` is replaced by `assets/css/_footer.css`.
+  The `.modeline*`, `.post-card__tag`, and `.post__category` classes
+  are gone, so a site that overrides those files or classes must
+  update them.
 - The vim modeline footer is replaced by one quiet line,
   `rss · source · top`, where `source` appears only when
   `params.repoURL` and a build commit SHA are set.

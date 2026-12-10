@@ -10,7 +10,7 @@ Pager is terminal-flavored, opinionated, and purpose-built for technical writing
 - **Single left sidebar** carrying header, menu, and contextual widgets (categories / tags / TOC). Main column caps at 80ch.
 - **ASCII-tree table of contents** instead of nested bullet lists.
 - **Quiet footer** with a single line (`rss · source · top`, where `source` appears only when `params.repoURL` and a build commit SHA are set) and an optional theme credit.
-- **WCAG AA contrast.** Every text color meets 4.5:1 on the page and code backgrounds, and CI checks it.
+- **WCAG AA contrast.** The color tokens meet 4.5:1 on the page and code backgrounds, and CI checks them. The syntax colors were checked to the same bar.
 - **Print stylesheet** that turns posts into readable technical papers.
 
 ## Aesthetic
@@ -109,6 +109,17 @@ Two optional params change the post header and the footer:
     # Set to false to remove the "built with Hugo · theme pager" credit
     # from the footer. The default is true.
     credit = false
+```
+
+The footer shows a `source` link only when `params.repoURL` and a build commit SHA are both set. The theme reads the SHA from the `CF_PAGES_COMMIT_SHA` or `COMMIT_SHA` environment variable, and Hugo must be allowed to read it:
+
+```toml
+[params]
+  repoURL = "https://github.com/you/your-site"
+
+[security]
+  [security.funcs]
+    getenv = ['^HUGO_', '^CI$', '^CF_PAGES_', '^COMMIT_SHA$']
 ```
 
 ## Non-goals
