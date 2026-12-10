@@ -33,7 +33,7 @@ enableEmoji     = false
     # Tooltip on the "ai-assisted" marker of posts that set ai_assisted = true.
     aiAssistedNote = "Drafted with AI, edited by the author before publishing"
 
-    # Set credit = false to remove "built with Hugo · theme pager" from the modeline.
+    # Set credit = false to remove "built with Hugo · theme pager" from the footer.
     [params.footer]
         credit = true
 
@@ -69,8 +69,9 @@ enableEmoji     = false
     [menu.social.params]
         icon = "brand-linkedin"
 
-# The modeline footer reads CF_PAGES_COMMIT_SHA (Cloudflare Pages auto-
-# sets it) or COMMIT_SHA (local builds opt in) to render a build SHA.
+# The footer reads CF_PAGES_COMMIT_SHA (Cloudflare Pages auto-
+# sets it) or COMMIT_SHA (local builds opt in). The SHA feeds the
+# source link and the data-build-sha attribute.
 # Hugo's default security policy only exposes env vars matching
 # ^HUGO_ or ^CI$, so consumer sites of the theme need to allowlist
 # these patterns; the blog repo does the same in its own hugo.toml.

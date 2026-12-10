@@ -1,7 +1,7 @@
 name = "Pager"
 license = "MIT"
 licenselink = "https://github.com/pszypowicz/hugo-theme-pager/blob/main/LICENSE"
-description = "A shell-prompt-styled, 14 KB-single-round-trip Hugo theme for technical blogs."
+description = "A terminal-styled, 14 KB-single-round-trip Hugo theme for technical blogs."
 homepage = "https://github.com/pszypowicz/hugo-theme-pager"
 demosite = "https://blog.szypowi.cz/"
 tags = ["blog", "minimalist", "performance", "terminal"]
