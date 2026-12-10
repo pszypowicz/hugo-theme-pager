@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `params.aiAssistedNote` sets the tooltip on the `ai-assisted` post
+  marker.
+- `params.footer.credit = false` removes the
+  `built with Hugo · theme pager` credit from the modeline. The credit
+  stays on by default.
+
+### Changed
+
+- The list header label above the title names the taxonomy on term
+  pages (`Tag`, `Category`). Section and taxonomy pages drop the label,
+  because their title already names the list. Previously the label
+  showed Hugo's internal page kind (`Term`, `Taxonomy`, `Section`).
+- The modeline mode on list pages names the list (`-- TAGS --`,
+  `-- TAG --`, `-- POSTS --`). Previously it showed Hugo's page kind
+  (`-- TAXONOMY --`, `-- TERM --`, `-- SECTION --`).
+- The `ai-assisted` marker has no tooltip unless `aiAssistedNote` is
+  set. Previously every site showed the same hardcoded first-person
+  note, "Drafted with AI from my notes, edited before publishing". Set
+  `aiAssistedNote` to keep that text.
+
 ## [0.2.5]
 
 ### Changed

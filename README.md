@@ -96,6 +96,20 @@ See `exampleSite/hugo.toml` for the full set. Widgets live under `[params.widget
     type = "toc"
 ```
 
+Two optional params change the post header and the footer:
+
+```toml
+[params]
+  # Tooltip on the "ai-assisted" marker of posts that set ai_assisted = true.
+  # Without it, the marker has no tooltip.
+  aiAssistedNote = "Drafted with AI, edited by the author before publishing"
+
+  [params.footer]
+    # Set to false to remove the "built with Hugo · theme pager" credit
+    # from the modeline. The default is true.
+    credit = false
+```
+
 ## Non-goals
 
 Search, comments, galleries, analytics, theme switcher UI, multilingual switcher UI, mermaid diagrams, and smooth-scroll. All deliberately absent. Add them yourself if you need them.
